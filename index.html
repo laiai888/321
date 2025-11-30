@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工商信息三复制工具</title>
+    <style>
+        body { margin: 0; padding: 20px; background: #f8f8f8; font-family: sans-serif; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        .text-block { font-size: 16px; line-height: 1.6; margin-bottom: 12px; color: #333; padding: 10px; background: #f5f5f5; border-radius: 6px; }
+        .copy-btn { width: 100%; padding: 10px 0; background: #2d81ff; color: white; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; margin-bottom: 10px; }
+        .copy-btn:hover { background: #1a68e0; }
+        .tip { font-size: 14px; color: #666; text-align: center; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <!-- 第一个文本：商户名称 -->
+    <div class="card">
+        <div class="text-block" id="nameText">南宁市邕宁区鼎盛通讯器材销售部（个体工商户）</div>
+        <button class="copy-btn" onclick="copyName()">点击复制【商户名称】</button>
+        <div class="tip" id="nameTip"></div>
+    </div>
+
+    <!-- 第二个文本：统一社会信用代码 -->
+    <div class="card">
+        <div class="text-block" id="codeText">92450109MAG1FN5M3E</div>
+        <button class="copy-btn" onclick="copyCode()">点击复制【信用代码】</button>
+        <div class="tip" id="codeTip"></div>
+    </div>
+
+    <!-- 第三个文本：合并文本 -->
+    <div class="card">
+        <div class="text-block" id="mergedText">南宁市邕宁区鼎盛通讯器材销售部（个体工商户）92450109MAG1FN5M3E</div>
+        <button class="copy-btn" onclick="copyMerged()">点击复制【全部复制合并】</button>
+        <div class="tip" id="mergedTip"></div>
+    </div>
+
+    <!-- 复制功能：分别复制对应文本 -->
+    <script>
+        // 复制商户名称
+        function copyName() {
+            const text = document.getElementById('nameText').textContent;
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    document.getElementById('nameTip').textContent = "✅ 商户名称复制成功！";
+                    document.getElementById('nameTip').style.color = "#00b42a";
+                })
+                .catch(() => {
+                    document.getElementById('nameTip').textContent = "❌ 复制失败，可长按文本手动复制";
+                    document.getElementById('nameTip').style.color = "#f53f3f";
+                });
+        }
+
+        // 复制信用代码
+        function copyCode() {
+            const text = document.getElementById('codeText').textContent;
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    document.getElementById('codeTip').textContent = "✅ 信用代码复制成功！";
+                    document.getElementById('codeTip').style.color = "#00b42a";
+                })
+                .catch(() => {
+                    document.getElementById('codeTip').textContent = "❌ 复制失败，可长按文本手动复制";
+                    document.getElementById('codeTip').style.color = "#f53f3f";
+                });
+        }
+
+        // 复制合并文本
+        function copyMerged() {
+            const text = document.getElementById('mergedText').textContent;
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    document.getElementById('mergedTip').textContent = "✅ 合并文本复制成功！";
+                    document.getElementById('mergedTip').style.color = "#00b42a";
+                })
+                .catch(() => {
+                    document.getElementById('mergedTip').textContent = "❌ 复制失败，可长按文本手动复制";
+                    document.getElementById('mergedTip').style.color = "#f53f3f";
+                });
+        }
+    </script>
+</body>
+</html>
